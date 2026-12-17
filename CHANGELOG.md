@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+### Changed
+
+- The package description names the supported units and says it covers the whole iapws-if97 API.
+- Requires iapws-if97 1.0.2 and unit-values 0.1.2 or later, the latest releases. Neither changes
+  their library code, so the results are unchanged.
+
 ## [0.1.0] - 2026-12-17
 
 First release.
@@ -25,5 +33,6 @@ First release.
   ambiguous property pair as `SteamState`s in the output units.
 - Inputs of the wrong unit type throw `UnitValues\Exceptions\UnitTypeMismatchException`.
 
-[Unreleased]: https://github.com/michaelbmuller/iapws-if97-units/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/michaelbmuller/iapws-if97-units/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/michaelbmuller/iapws-if97-units/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/michaelbmuller/iapws-if97-units/releases/tag/v0.1.0

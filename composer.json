@@ -2,7 +2,7 @@
     "name": "michaelbmuller/iapws-if97-units",
     "type": "library",
     "license": "MIT",
-    "description": "IAPWS-IF97 water and steam properties with inputs and results in any supported units",
+    "description": "IAPWS-IF97 water and steam properties for PHP with inputs and results in any supported units, such as psia, °F, Btu/lb, bar, and °C. Covers the whole iapws-if97 API with unit values from unit-values.",
     "keywords": [
         "iapws",
         "iapws-if97",
@@ -28,8 +28,8 @@
     },
     "require": {
         "php": "^8.3",
-        "michaelbmuller/iapws-if97": "^1.0",
-        "michaelbmuller/unit-values": "^0.1"
+        "michaelbmuller/iapws-if97": "^1.0.2",
+        "michaelbmuller/unit-values": "^0.1.2"
     },
     "require-dev": {
         "laravel/pint": "^1.33",
