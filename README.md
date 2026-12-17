@@ -1,0 +1,127 @@
+# IAPWS-IF97 Units
+
+[IAPWS-IF97](https://github.com/michaelbmuller/iapws-if97) water and steam properties with
+inputs and results as [unit values](https://github.com/michaelbmuller/unit-values), so users can
+work in any supported units.
+
+Inputs are converted to the standard metric units of IAPWS-IF97, calculated without changes to
+that package, and the results are returned in the chosen unit system.
+
+```bash
+composer require michaelbmuller/iapws-if97-units
+```
+
+## Usage
+
+```php
+use IapwsIf97Units\SteamProperties;
+use UnitValues\Enums\PressureUnit;
+use UnitValues\Enums\SpecificEntropyUnit;
+use UnitValues\Enums\TemperatureUnit;
+use UnitValues\UnitSystem;
+use UnitValues\UnitType;
+use UnitValues\UnitValue;
+
+$steam = new SteamProperties(UnitSystem::usCustomary());
+
+$state = $steam->fromPressureAndTemperature(new UnitValue(1000, 'psia'), new UnitValue(1000, '°F'));
+$state->specificEnthalpy;   // 1506.17 Btu/lb
+$state->specificEntropy;    // 1.6535 Btu/(lb·°F)
+$state->region;             // IapwsIf97\Region::SuperheatedVapor
+$state->phase;              // IapwsIf97\Phase::Vapor
+
+$steam->from(pressure: new UnitValue(150, 'psig'), enthalpy: new UnitValue(1200, 'Btu/lb'));
+$steam->fromPressureAndEntropy(new UnitValue(10, 'bar'), new UnitValue(6.5, 'kJ/(kg·K)', UnitType::SpecificEntropy));
+$steam->fromPressureAndEntropy(new UnitValue(10, PressureUnit::Bar), new UnitValue(6.5, SpecificEntropyUnit::KilojoulePerKilogramKelvin));
+$steam->fromPressureAndQuality(new UnitValue(0, 'psig'), new UnitValue(90, '%'));
+$steam->saturationTemperature(new UnitValue(1, 'atm'));   // 211.95 °F
+
+$state->inUnits(UnitSystem::metric());
+$state->inUnits(UnitSystem::custom(pressure: PressureUnit::Kilopascal, temperature: TemperatureUnit::Celsius));
+$state->specificGibbsEnergy();   // g = h − Ts, in the unit of the enthalpy
+$state->toArray();          // the properties as value/unit/type arrays
+json_encode($state);        // the same, as JSON
+$state->standardState;      // the IapwsIf97\State in standard metric units
+```
+
+`SteamProperties` covers the whole `IapwsIf97\Steam` API, with each method taking and returning
+unit values:
+
+| Method | Inputs | Result |
+| --- | --- | --- |
+| `from()` | any two of `pressure`, `temperature`, `enthalpy`, `entropy`, `quality`, `density`, as named arguments | `SteamState` |
+| `fromPressureAndTemperature()`, `fromPressureAndEnthalpy()`, `fromPressureAndEntropy()`, `fromPressureAndQuality()`, `fromPressureAndDensity()` | pressure and the second property | `SteamState` |
+| `fromTemperatureAndEnthalpy()`, `fromTemperatureAndEntropy()`, `fromTemperatureAndQuality()`, `fromTemperatureAndDensity()` | temperature and the second property | `SteamState` |
+| `fromEnthalpyAndEntropy()`, `fromEnthalpyAndQuality()`, `fromEnthalpyAndDensity()`, `fromEntropyAndQuality()`, `fromEntropyAndDensity()`, `fromQualityAndDensity()` | the two properties | `SteamState` |
+| `metastableVaporFromPressureAndTemperature()` | pressure, temperature | `SteamState` of supercooled vapor |
+| `backwardTemperatureFromPressureAndEnthalpy()`, `backwardTemperatureFromPressureAndEntropy()` | pressure and enthalpy or entropy | temperature from the IF97 backward equations |
+| `backwardStateFromPressureAndEnthalpy()`, `backwardStateFromPressureAndEntropy()` | pressure and enthalpy or entropy | `SteamState` from the backward temperature |
+| `saturatedStatesAtPressure()`, `saturatedStatesAtTemperature()` | pressure or temperature | `[liquid, vapor]` |
+| `saturationPressure()`, `saturationTemperature()` | temperature or pressure | pressure or temperature |
+| `region()` | pressure, temperature | `IapwsIf97\Region` |
+
+Enthalpy is a specific energy, density a density, and quality a fraction (`fraction` or `%`).
+See the [IAPWS-IF97 README](https://github.com/michaelbmuller/iapws-if97) for the range and
+behavior of each calculation, such as which property pairs can match more than one state.
+
+Results default to the standard metric units. To get results in another unit system, pass one
+to the constructor or call `withOutputUnits()`.
+
+A `SteamState` has the IF97 `region` whose equation gives it and the physical `phase`. Two-phase
+states have a `quality` and no heat capacities or speed of sound, so those properties are
+`null`. The saturated states are single-phase states with a `null` quality; for mixtures of
+quality 0 and 1, use `fromPressureAndQuality()` or `fromTemperatureAndQuality()`.
+
+### Unit enums
+
+Units can be given as symbols (`'psia'`, `'°F'`) or as the unit enums in `UnitValues\Enums`:
+`PressureUnit`, `TemperatureUnit`, `SpecificVolumeUnit`, `DensityUnit`, `SpecificEnergyUnit`,
+`SpecificEntropyUnit`, `SpecificHeatCapacityUnit`, `SpeedUnit`, and `FractionUnit`. Each case
+is backed by its canonical symbol and carries its unit type. That means no `UnitType` is needed
+for units shared between types, such as `kJ/(kg·K)` for specific entropy and specific heat
+capacity, and your IDE can autocomplete the cases. Enums work anywhere a symbol does: in
+`UnitValue` inputs, in `UnitValue::to()`, and in `UnitSystem::custom()`.
+
+```php
+use UnitValues\Enums\FractionUnit;
+use UnitValues\Enums\PressureUnit;
+use UnitValues\Enums\SpecificEnergyUnit;
+use UnitValues\Enums\TemperatureUnit;
+
+$state = $steam->fromPressureAndTemperature(
+    new UnitValue(1000, PressureUnit::PsiAbsolute),
+    new UnitValue(1000, TemperatureUnit::Fahrenheit),
+);
+$steam->fromPressureAndQuality(new UnitValue(0, PressureUnit::PsiGauge), new UnitValue(90, FractionUnit::Percent));
+$state->specificEnthalpy->to(SpecificEnergyUnit::KilojoulePerKilogram);
+```
+
+See [unit-values](https://github.com/michaelbmuller/unit-values) for every supported unit and
+its enum case.
+
+## Errors
+
+- An input of the wrong unit type, such as a temperature passed as pressure, throws
+  `UnitValues\Exceptions\UnitTypeMismatchException`. Unknown or ambiguous unit symbols throw
+  other subclasses of `UnitValues\Exceptions\UnitException`.
+- Where two properties match more than one state, such as 300 K and 150 kJ/kg (a wet mixture
+  and a compressed liquid), `IapwsIf97Units\Exceptions\AmbiguousStateException` is thrown. Its
+  `$states` lists the matching states as `SteamState`s in the output units.
+- The other errors come from IAPWS-IF97 unchanged: `IapwsIf97\Exceptions\OutOfRangeException`
+  outside the range of validity, `IapwsIf97\Exceptions\InvalidArgumentException` for a vapor
+  quality outside 0 to 1 or a `from()` call without exactly two properties, and
+  `IapwsIf97\Exceptions\ConvergenceException` when a solver fails to converge.
+- Every IAPWS-IF97 error, including `AmbiguousStateException`, implements
+  `IapwsIf97\Exceptions\ExceptionInterface`. Their messages give values in the standard metric
+  units (MPa, K, kJ/kg), not the units you passed in.
+
+## Development
+
+```bash
+composer test     # PHPUnit
+composer format   # Pint
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
