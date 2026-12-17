@@ -9,6 +9,7 @@ use IapwsIf97\Region;
 use IapwsIf97\State;
 use IapwsIf97\Steam;
 use IapwsIf97Units\Exceptions\AmbiguousStateException;
+use UnitValues\Exceptions\InvalidValueException;
 use UnitValues\Exceptions\UnitTypeMismatchException;
 use UnitValues\UnitSystem;
 use UnitValues\UnitType;
@@ -45,7 +46,7 @@ final readonly class SteamProperties
      * quality, and density, given as named arguments:
      * $steam->from(pressure: new UnitValue(150, 'psig'), enthalpy: new UnitValue(1200, 'Btu/lb')).
      *
-     * @throws InvalidArgumentException unless exactly two properties are given
+     * @throws InvalidArgumentException unless exactly two properties are given, or for a vapor quality outside 0 to 1
      * @throws AmbiguousStateException when more than one state has both properties
      */
     public function from(
@@ -317,6 +318,7 @@ final readonly class SteamProperties
 
     /**
      * @throws UnitTypeMismatchException when the value is not of the expected unit type
+     * @throws InvalidValueException when the value overflows in the standard unit
      */
     private static function standard(UnitValue $value, UnitType $type): float
     {

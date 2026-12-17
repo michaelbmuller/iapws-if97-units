@@ -2,6 +2,7 @@
 
 namespace IapwsIf97Units\Tests;
 
+use Closure;
 use IapwsIf97\Exceptions\InvalidArgumentException;
 use IapwsIf97\Exceptions\OutOfRangeException;
 use IapwsIf97\Phase;
@@ -20,6 +21,7 @@ use UnitValues\Enums\PressureUnit;
 use UnitValues\Enums\SpecificEnergyUnit;
 use UnitValues\Enums\SpecificEntropyUnit;
 use UnitValues\Enums\TemperatureUnit;
+use UnitValues\Exceptions\InvalidValueException;
 use UnitValues\Exceptions\UnitTypeMismatchException;
 use UnitValues\UnitSystem;
 use UnitValues\UnitType;
@@ -353,5 +355,58 @@ class SteamPropertiesTest extends TestCase
             $this->assertTrue(method_exists(SteamProperties::class, $name), "SteamProperties has no {$name}().");
             $this->assertSame($parameterNames($method), $parameterNames(new ReflectionMethod(SteamProperties::class, $name)), "{$name}() takes different arguments.");
         }
+    }
+
+    /**
+     * Each method that can match more than one state, with the number of states an ambiguous pair
+     * matches and the call that gives it.
+     *
+     * @return iterable<string, array{int, Closure(SteamProperties): SteamState}>
+     */
+    public static function ambiguousPairs(): iterable
+    {
+        $pressure = new UnitValue(0.1, 'MPa');
+        $liquidDensity = new UnitValue(Steam::fromPressureAndTemperature(0.1, 275.0)->density, 'kg/m³');
+        $coldTemperature = new UnitValue(274.0, 'K');
+        $coldEntropy = new UnitValue(Steam::fromPressureAndTemperature(10.0, 274.0)->specificEntropy, SpecificEntropyUnit::KilojoulePerKilogramKelvin);
+        $wetEntropy = new UnitValue(Steam::fromTemperatureAndQuality(400.0, 0.45)->specificEntropy, SpecificEntropyUnit::KilojoulePerKilogramKelvin);
+        $saturatedDensity = new UnitValue(Steam::fromTemperatureAndQuality(275.0, 0.0)->density, 'kg/m³');
+
+        yield 'pressure and density' => [2, fn (SteamProperties $p): SteamState => $p->fromPressureAndDensity($pressure, $liquidDensity)];
+        yield 'temperature and enthalpy' => [2, fn (SteamProperties $p): SteamState => $p->fromTemperatureAndEnthalpy(new UnitValue(300.0, 'K'), new UnitValue(150.0, 'kJ/kg'))];
+        yield 'temperature and entropy' => [3, fn (SteamProperties $p): SteamState => $p->fromTemperatureAndEntropy($coldTemperature, $coldEntropy)];
+        yield 'enthalpy and quality' => [2, fn (SteamProperties $p): SteamState => $p->fromEnthalpyAndQuality(new UnitValue(2750.0, 'kJ/kg'), new UnitValue(100.0, '%'))];
+        yield 'entropy and quality' => [2, fn (SteamProperties $p): SteamState => $p->fromEntropyAndQuality($wetEntropy, new UnitValue(45.0, '%'))];
+        yield 'quality and density' => [2, fn (SteamProperties $p): SteamState => $p->fromQualityAndDensity(new UnitValue(0.0, '%'), $saturatedDensity)];
+        yield 'from()' => [2, fn (SteamProperties $p): SteamState => $p->from(pressure: $pressure, density: $liquidDensity)];
+    }
+
+    /**
+     * @param  Closure(SteamProperties): SteamState  $call
+     */
+    #[DataProvider('ambiguousPairs')]
+    public function test_every_ambiguous_pair_is_rethrown_with_states_in_the_output_units(int $count, Closure $call): void
+    {
+        try {
+            $call(new SteamProperties(UnitSystem::metric()));
+            $this->fail('Expected an AmbiguousStateException.');
+        } catch (AmbiguousStateException $exception) {
+            $this->assertCount($count, $exception->states);
+            $this->assertInstanceOf(\IapwsIf97\Exceptions\AmbiguousStateException::class, $exception->getPrevious());
+
+            foreach ($exception->states as $state) {
+                $this->assertSame('bar', $state->pressure->unit);
+                $this->assertSame('°C', $state->temperature->unit);
+            }
+        }
+    }
+
+    public function test_an_input_that_overflows_in_the_standard_unit_throws_when_used(): void
+    {
+        $enthalpy = new UnitValue(1e308, 'Btu/lb');
+
+        $this->expectException(InvalidValueException::class);
+
+        (new SteamProperties)->fromPressureAndEnthalpy(new UnitValue(1.0, 'MPa'), $enthalpy);
     }
 }

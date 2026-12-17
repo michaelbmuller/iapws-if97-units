@@ -109,10 +109,13 @@ its enum case.
 - An input of the wrong unit type, such as a temperature passed as pressure, throws
   `UnitValues\Exceptions\UnitTypeMismatchException`. Unknown or ambiguous unit symbols, and NaN
   or infinite values, throw other subclasses of `UnitValues\Exceptions\UnitException` when the
-  `UnitValue` is created.
+  `UnitValue` is created; a finite value too large to convert to the standard unit, such as
+  1e308 Btu/lb, throws `UnitValues\Exceptions\InvalidValueException` when it is used.
 - Where two properties match more than one state, such as 300 K and 150 kJ/kg (a wet mixture
   and a compressed liquid), `IapwsIf97Units\Exceptions\AmbiguousStateException` is thrown. Its
-  `$states` lists the matching states as `SteamState`s in the output units.
+  `$states` lists the matching states as `SteamState`s in the output units. It replaces
+  `IapwsIf97\Exceptions\AmbiguousStateException`, which is final, so catch this class, not that
+  one; both extend `IapwsIf97\Exceptions\InvalidArgumentException`.
 - The other errors come from IAPWS-IF97 unchanged: `IapwsIf97\Exceptions\OutOfRangeException`
   outside the range of validity, `IapwsIf97\Exceptions\InvalidArgumentException` for a vapor
   quality outside 0 to 1 or a `from()` call without exactly two properties, and
