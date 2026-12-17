@@ -12,6 +12,9 @@ use IapwsIf97Units\SteamProperties;
 use IapwsIf97Units\SteamState;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
+use ReflectionMethod;
+use ReflectionParameter;
 use UnitValues\Enums\FractionUnit;
 use UnitValues\Enums\PressureUnit;
 use UnitValues\Enums\SpecificEnergyUnit;
@@ -336,5 +339,19 @@ class SteamPropertiesTest extends TestCase
         };
 
         return UnitSystem::usCustomary()->fromStandard($standardValue, $type);
+    }
+
+    public function test_every_public_steam_method_has_a_unit_value_counterpart(): void
+    {
+        $parameterNames = fn (ReflectionMethod $method): array => array_map(
+            fn (ReflectionParameter $parameter): string => $parameter->getName(),
+            $method->getParameters(),
+        );
+
+        foreach ((new ReflectionClass(Steam::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+            $name = $method->getName();
+            $this->assertTrue(method_exists(SteamProperties::class, $name), "SteamProperties has no {$name}().");
+            $this->assertSame($parameterNames($method), $parameterNames(new ReflectionMethod(SteamProperties::class, $name)), "{$name}() takes different arguments.");
+        }
     }
 }

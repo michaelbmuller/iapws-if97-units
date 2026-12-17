@@ -18,7 +18,7 @@ use UnitValues\UnitValue;
  * IAPWS-IF97 calculations with unit values: inputs in any supported unit are converted to the
  * standard metric units of IAPWS-IF97, and results are returned in the output unit system.
  *
- * Each method calls the IapwsIf97\Steam method of the same name; see it for the range and
+ * Each calculation calls the IapwsIf97\Steam method of the same name; see it for the range and
  * behavior of each calculation. Each input must be of the expected unit type, or a
  * UnitTypeMismatchException is thrown. Where the given properties match more than one state,
  * an AmbiguousStateException lists them in the output units.

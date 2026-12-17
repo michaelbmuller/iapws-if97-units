@@ -107,8 +107,9 @@ its enum case.
 ## Errors
 
 - An input of the wrong unit type, such as a temperature passed as pressure, throws
-  `UnitValues\Exceptions\UnitTypeMismatchException`. Unknown or ambiguous unit symbols throw
-  other subclasses of `UnitValues\Exceptions\UnitException`.
+  `UnitValues\Exceptions\UnitTypeMismatchException`. Unknown or ambiguous unit symbols, and NaN
+  or infinite values, throw other subclasses of `UnitValues\Exceptions\UnitException` when the
+  `UnitValue` is created.
 - Where two properties match more than one state, such as 300 K and 150 kJ/kg (a wet mixture
   and a compressed liquid), `IapwsIf97Units\Exceptions\AmbiguousStateException` is thrown. Its
   `$states` lists the matching states as `SteamState`s in the output units.
