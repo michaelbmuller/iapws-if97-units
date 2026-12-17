@@ -18,6 +18,9 @@ use UnitValues\UnitValue;
  */
 final readonly class SteamState implements JsonSerializable
 {
+    /**
+     * @internal States come from SteamProperties or fromState(); constructing one directly is not part of the public API.
+     */
     public function __construct(
         public State $standardState,
         public Region $region,

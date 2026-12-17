@@ -1,0 +1,34 @@
+# Contributing
+
+## Reporting incorrect results
+
+Open a [bug report](https://github.com/michaelbmuller/iapws-if97-units/issues/new/choose) with the call you made, the result, and the value you
+expected and where it comes from, such as `IapwsIf97\Steam` with the inputs in standard units,
+a table in IAPWS R7-97(2012), or another IF97 implementation. Include the versions of this
+package, iapws-if97, unit-values, and PHP.
+
+This package only converts units around
+[iapws-if97](https://github.com/michaelbmuller/iapws-if97), so a result that is also wrong from
+`IapwsIf97\Steam` belongs there, and a wrong conversion belongs in
+[unit-values](https://github.com/michaelbmuller/unit-values).
+
+## Pull requests
+
+1. Fork the repository and branch from `main`.
+2. Add tests. Check results against `IapwsIf97\Steam` with the inputs converted to standard
+   units by a factor from an authoritative source, such as NIST SP 811.
+3. Run the checks:
+
+   ```bash
+   composer test
+   composer analyse
+   composer format
+   ```
+
+4. Add an entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+
+A new `IapwsIf97\Steam` method needs a `SteamProperties` method of the same name, taking and
+returning unit values.
+
+Changes to the public API follow semantic versioning. Classes and methods marked `@internal` can
+change freely.

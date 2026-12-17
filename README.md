@@ -1,5 +1,10 @@
 # IAPWS-IF97 Units
 
+[![Tests](https://github.com/michaelbmuller/iapws-if97-units/actions/workflows/ci.yml/badge.svg)](https://github.com/michaelbmuller/iapws-if97-units/actions/workflows/ci.yml)
+[![Latest version](https://img.shields.io/packagist/v/michaelbmuller/iapws-if97-units)](https://packagist.org/packages/michaelbmuller/iapws-if97-units)
+[![PHP version](https://img.shields.io/packagist/dependency-v/michaelbmuller/iapws-if97-units/php)](https://packagist.org/packages/michaelbmuller/iapws-if97-units)
+[![License](https://img.shields.io/packagist/l/michaelbmuller/iapws-if97-units)](LICENSE)
+
 [IAPWS-IF97](https://github.com/michaelbmuller/iapws-if97) water and steam properties with
 inputs and results as [unit values](https://github.com/michaelbmuller/unit-values), so users can
 work in any supported units.
@@ -115,12 +120,26 @@ its enum case.
   `IapwsIf97\Exceptions\ExceptionInterface`. Their messages give values in the standard metric
   units (MPa, K, kJ/kg), not the units you passed in.
 
-## Development
+## Public API
+
+`SteamProperties`, `SteamState`, and `IapwsIf97Units\Exceptions\AmbiguousStateException` are the
+public API and follow semantic versioning. Until 1.0.0, a minor release such as 0.2.0 can change
+the public API; patch releases won't. Anything marked `@internal`, including the `SteamState` and
+exception constructors, can change in any release. `SteamState::fromState()` is public, for
+expressing an `IapwsIf97\State` in a unit system.
+
+## Testing
 
 ```bash
-composer test     # PHPUnit
-composer format   # Pint
+composer test       # PHPUnit
+composer analyse    # PHPStan, level max
+composer format     # Pint
 ```
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report
+incorrect results or security problems as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

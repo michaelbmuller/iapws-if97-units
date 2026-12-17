@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         php: [ 8.3, 8.4, 8.5 ]
 
@@ -32,16 +32,22 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+
+      - name: Validate composer.json
+        run: composer validate --strict
 
       - name: Install Composer dependencies
         run: composer update -q --no-ansi --no-interaction --no-progress
 
       - name: Check code style
         run: vendor/bin/pint --test
+
+      - name: Run static analysis
+        run: vendor/bin/phpstan analyse --no-progress
 
       - name: Execute tests
         run: vendor/bin/phpunit

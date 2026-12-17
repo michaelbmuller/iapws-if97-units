@@ -1,0 +1,49 @@
+name: Bug report
+description: An incorrect result or conversion, an unexpected exception, or another problem
+labels: [bug]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The call that shows the problem, with its unit system and input units.
+      render: php
+      placeholder: (new SteamProperties(UnitSystem::usCustomary()))->fromPressureAndTemperature(new UnitValue(1000, 'psia'), new UnitValue(1000, '°F'))->specificEnthalpy;
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Result
+      description: The value returned, or the exception and its message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: The value you expected and its source, such as IapwsIf97\Steam with the inputs in standard units, a table in IAPWS R7-97(2012), or another IF97 implementation.
+    validations:
+      required: true
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: dependency-versions
+    attributes:
+      label: iapws-if97 and unit-values versions
+      description: From `composer show michaelbmuller/iapws-if97 michaelbmuller/unit-values`.
+      placeholder: 1.0.1, 0.1.1
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+      placeholder: "8.4"
+    validations:
+      required: true

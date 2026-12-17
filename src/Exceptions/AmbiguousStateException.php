@@ -17,6 +17,8 @@ use IapwsIf97Units\SteamState;
 final class AmbiguousStateException extends InvalidArgumentException
 {
     /**
+     * @internal Thrown by SteamProperties; constructing one directly is not part of the public API.
+     *
      * @param  list<SteamState>  $states  the states that have both given properties, by increasing pressure and temperature
      */
     public function __construct(StandardAmbiguousStateException $previous, public readonly array $states)

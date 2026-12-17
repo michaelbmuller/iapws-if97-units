@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-17
+
+First release.
+
+### Added
+
+- `SteamProperties`, covering the whole `IapwsIf97\Steam` API of iapws-if97 1.0 with inputs and
+  results as `UnitValues\UnitValue`s: inputs in any supported unit are converted to the standard
+  metric units of IAPWS-IF97, and results are returned in a chosen `UnitSystem`. It includes
+  `from()` with any two of pressure, temperature, enthalpy, entropy, quality, and density, a
+  method for each property pair, metastable vapor, the backward equations, saturation, and
+  `region()`.
+- `SteamState`, with each property as a `UnitValue`, the IF97 region and the physical phase,
+  `specificGibbsEnergy()`, `inUnits()`, `toArray()`, JSON serialization, and the underlying
+  `IapwsIf97\State` in standard units.
+- `IapwsIf97Units\Exceptions\AmbiguousStateException`, listing the states that match an
+  ambiguous property pair as `SteamState`s in the output units.
+- Inputs of the wrong unit type throw `UnitValues\Exceptions\UnitTypeMismatchException`.
+
+[Unreleased]: https://github.com/michaelbmuller/iapws-if97-units/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/michaelbmuller/iapws-if97-units/releases/tag/v0.1.0

@@ -22,6 +22,9 @@ use UnitValues\UnitSystem;
 use UnitValues\UnitType;
 use UnitValues\UnitValue;
 
+/**
+ * @phpstan-type Property 'pressure'|'temperature'|'enthalpy'|'entropy'|'quality'|'density'
+ */
 class SteamPropertiesTest extends TestCase
 {
     public function test_it_converts_inputs_to_standard_units_and_results_to_the_output_units(): void
@@ -201,7 +204,7 @@ class SteamPropertiesTest extends TestCase
      * Each pair method with inputs in US customary units, and the IapwsIf97\Steam method with the
      * same values in standard units.
      *
-     * @return iterable<string, array{string, string, float, string, float}>
+     * @return iterable<string, array{string, Property, float, Property, float}>
      */
     public static function propertyPairs(): iterable
     {
@@ -222,6 +225,10 @@ class SteamPropertiesTest extends TestCase
         yield 'quality and density' => ['fromQualityAndDensity', 'quality', 0.6, 'density', $wetter->density];
     }
 
+    /**
+     * @param  Property  $first
+     * @param  Property  $second
+     */
     #[DataProvider('propertyPairs')]
     public function test_each_property_pair_takes_inputs_in_any_units(string $method, string $first, float $firstValue, string $second, float $secondValue): void
     {
@@ -314,6 +321,9 @@ class SteamPropertiesTest extends TestCase
         $this->assertEqualsWithDelta($state->standardState->specificGibbsEnergy(), $state->specificGibbsEnergy()->toStandard(), 1e-9);
     }
 
+    /**
+     * @param  Property  $property
+     */
     private static function usValue(string $property, float $standardValue): UnitValue
     {
         $type = match ($property) {

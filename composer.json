@@ -4,20 +4,28 @@
     "license": "MIT",
     "description": "IAPWS-IF97 water and steam properties with inputs and results in any supported units",
     "keywords": [
-        "IAPWS",
-        "IF97",
+        "iapws",
+        "iapws-if97",
+        "if97",
         "steam",
         "water",
-        "thermodynamics",
         "steam tables",
+        "thermodynamics",
+        "engineering",
         "units",
         "unit conversion"
     ],
+    "homepage": "https://github.com/michaelbmuller/iapws-if97-units",
     "authors": [
         {
             "name": "Michael B Muller"
         }
     ],
+    "support": {
+        "issues": "https://github.com/michaelbmuller/iapws-if97-units/issues",
+        "source": "https://github.com/michaelbmuller/iapws-if97-units",
+        "security": "https://github.com/michaelbmuller/iapws-if97-units/security/policy"
+    },
     "require": {
         "php": "^8.3",
         "michaelbmuller/iapws-if97": "^1.0.1",
@@ -25,6 +33,7 @@
     },
     "require-dev": {
         "laravel/pint": "^1.33",
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^12.5 || ^13.5"
     },
     "autoload": {
@@ -39,6 +48,7 @@
     },
     "scripts": {
         "test": "phpunit",
+        "analyse": "phpstan analyse",
         "format": "pint"
     },
     "config": {
