@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Changed
 
 - **Breaking:** the package is renamed from `michaelbmuller/iapws-if97-units` to
@@ -45,6 +47,7 @@ First release.
   ambiguous property pair as `SteamState`s in the output units.
 - Inputs of the wrong unit type throw `UnitValues\Exceptions\UnitTypeMismatchException`.
 
-[Unreleased]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/michaelbmuller/iapws-units-php/releases/tag/v0.1.0
