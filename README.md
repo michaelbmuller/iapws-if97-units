@@ -1,12 +1,12 @@
-# IAPWS Units
+# IAPWS Units for PHP
 
-[![Tests](https://github.com/michaelbmuller/iapws-units/actions/workflows/ci.yml/badge.svg)](https://github.com/michaelbmuller/iapws-units/actions/workflows/ci.yml)
+[![Tests](https://github.com/michaelbmuller/iapws-units-php/actions/workflows/ci.yml/badge.svg)](https://github.com/michaelbmuller/iapws-units-php/actions/workflows/ci.yml)
 [![Latest version](https://img.shields.io/packagist/v/michaelbmuller/iapws-units)](https://packagist.org/packages/michaelbmuller/iapws-units)
 [![PHP version](https://img.shields.io/packagist/dependency-v/michaelbmuller/iapws-units/php)](https://packagist.org/packages/michaelbmuller/iapws-units)
 [![License](https://img.shields.io/packagist/l/michaelbmuller/iapws-units)](LICENSE)
 
-[IAPWS-IF97](https://github.com/michaelbmuller/iapws-if97) and
-[IAPWS-95](https://github.com/michaelbmuller/iapws-95) water and steam properties with inputs and
+[IAPWS-IF97](https://github.com/michaelbmuller/iapws-if97-php) and
+[IAPWS-95](https://github.com/michaelbmuller/iapws-95-php) water and steam properties with inputs and
 results as [unit values](https://github.com/michaelbmuller/unit-values), so users can work in any
 supported units.
 
@@ -75,7 +75,7 @@ unit values:
 | `region()` | pressure, temperature | `IapwsIf97\Region` |
 
 Enthalpy is a specific energy, density a density, and quality a fraction (`fraction` or `%`).
-See the [IAPWS-IF97 README](https://github.com/michaelbmuller/iapws-if97) for the range and
+See the [IAPWS-IF97 README](https://github.com/michaelbmuller/iapws-if97-php) for the range and
 behavior of each calculation, such as which property pairs can match more than one state.
 
 ### IAPWS-95
@@ -102,7 +102,7 @@ there are no backward equations or `region()`, which belong to IF97.
 A `WaterState` has the same properties as a `SteamState` except `region`, and adds
 `specificHelmholtzEnergy()`. Isothermal compressibility and isobaric expansivity have no unit type
 in unit-values, so they are only in `standardState`, in 1/MPa and 1/K. See the
-[IAPWS-95 README](https://github.com/michaelbmuller/iapws-95) for its range and behavior.
+[IAPWS-95 README](https://github.com/michaelbmuller/iapws-95-php) for its range and behavior.
 
 ### Output units
 
