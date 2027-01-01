@@ -6,9 +6,10 @@
 [![License](https://img.shields.io/packagist/l/michaelbmuller/iapws-units)](LICENSE)
 
 [IAPWS-IF97](https://github.com/michaelbmuller/iapws-if97-php) and
-[IAPWS-95](https://github.com/michaelbmuller/iapws-95-php) water and steam properties with inputs and
-results as [unit values](https://github.com/michaelbmuller/unit-values), so users can work in any
-supported units.
+[IAPWS-95](https://github.com/michaelbmuller/iapws-95-php) water and steam properties, and
+[humid air](https://github.com/michaelbmuller/humid-air-php) properties, with inputs and results as
+[unit values](https://github.com/michaelbmuller/unit-values), so users can work in any supported
+units.
 
 Inputs are converted to the standard metric units of those packages, calculated without changes to
 them, and the results are returned in the chosen unit system.
@@ -17,6 +18,7 @@ them, and the results are returned in the chosen unit system.
 | --- | --- | --- |
 | `SteamProperties` | IAPWS-IF97 | Process and power calculations: the industrial standard, and much faster |
 | `WaterProperties` | IAPWS-95 | Reference values, vapor below 0 °C, and pressures above 100 MPa |
+| `HumidAirProperties` | IAPWS G8-10 | Humid air: humidity, dew point, wet bulb, enthalpy, and density |
 
 This package was named `iapws-if97-units` before version 0.2.0; see
 [Upgrading](#upgrading-from-iapws-if97-units).
@@ -104,6 +106,50 @@ A `WaterState` has the same properties as a `SteamState` except `region`, and ad
 in unit-values, so they are only in `standardState`, in 1/MPa and 1/K. See the
 [IAPWS-95 README](https://github.com/michaelbmuller/iapws-95-php) for its range and behavior.
 
+### Humid air
+
+`HumidAirProperties` does the same for the `HumidAir\HumidAir` API. Each calculation takes the pressure,
+the temperature, and the humidity in one of several ways:
+
+```php
+use IapwsUnits\HumidAirProperties;
+
+$humidAir = new HumidAirProperties(UnitSystem::usCustomary()->with(UnitType::Fraction, '%'));
+$pressure = new UnitValue(14.696, 'psia');
+$temperature = new UnitValue(77, '°F');
+
+$air = $humidAir->fromRelativeHumidity($pressure, $temperature, new UnitValue(50, '%'));
+$air->dewPointTemperature();              // 56.9613 °F
+$air->wetBulbTemperature();               // 64.1908 °F
+$air->humidityRatio->to('fraction');      // 0.00992719, in lb/lb or kg/kg
+$air->density;                            // 0.0734987 lb/ft³
+$air->volumePerDryAir();                  // 13.7407 ft³/lb of dry air
+$air->enthalpyPerDryAir();                // 21.6798 Btu/lb of dry air, from 0 at 32 °F
+
+$humidAir->dry($pressure, $temperature);
+$humidAir->saturated($pressure, $temperature);
+$humidAir->fromHumidityRatio($pressure, $temperature, new UnitValue(0.01, 'fraction'));
+$humidAir->fromDewPoint($pressure, $temperature, new UnitValue(55, '°F'));
+$humidAir->fromWetBulb($pressure, $temperature, new UnitValue(60, '°F'));
+```
+
+- **Enthalpy and entropy of dry air are zero at 0 °C (32 °F)** and 1 atm in every unit system. US
+  customary charts and tables usually use 0 °F, which makes their enthalpies about 7.69 Btu/lb of dry
+  air higher. Differences between two states are the same, so compare those.
+- The specific properties, such as `specificEnthalpy`, are per mass of humid air. `enthalpyPerDryAir()`,
+  `entropyPerDryAir()`, and `volumePerDryAir()` are per mass of dry air, as on psychrometric charts.
+- The humidity ratio, relative humidity, and mass and mole fractions are all fractions, so they share
+  the fraction unit of the unit system: with `%`, a humidity ratio of 0.01 lb/lb is 1 %. Use `to()`
+  for another unit.
+- For pure water vapor, the humidity ratio and the properties per mass of dry air are `null`.
+- `relativeHumidity()`, `dewPointTemperature()`, `wetBulbTemperature()`, and the properties per mass of
+  dry air are calculated when called, so they aren't in `toArray()` or the JSON.
+- The range is 193 K to 473 K (about −112 °F to 391 °F, or −80 °C to 199 °C) and up to 5 MPa (725 psia).
+  Isothermal compressibility and isobaric expansivity are only in `standardState`.
+
+See the [humid-air README](https://github.com/michaelbmuller/humid-air-php) for its definitions, such as
+relative humidity below freezing, and its accuracy.
+
 ### Output units
 
 Results default to the standard metric units. To get results in another unit system, pass one
@@ -159,20 +205,22 @@ its enum case.
   outside the range of validity, `IapwsIf97\Exceptions\InvalidArgumentException` for a vapor
   quality outside 0 to 1 or a `from()` call without exactly two properties, and
   `IapwsIf97\Exceptions\ConvergenceException` when a solver fails to converge.
-  `WaterProperties` throws the exceptions of the same names in `Iapws95\Exceptions`.
+  `WaterProperties` throws the exceptions of the same names in `Iapws95\Exceptions`, and
+  `HumidAirProperties` those in `HumidAir\Exceptions`, which also cover more water than the air can
+  hold, and a dew point or wet bulb above the temperature.
 - Every IAPWS-IF97 error, including `AmbiguousStateException`, implements
   `IapwsIf97\Exceptions\ExceptionInterface`, and every IAPWS-95 error, including
-  `AmbiguousWaterStateException`, implements `Iapws95\Exceptions\ExceptionInterface`. Their
-  messages give values in the standard metric units (MPa, K, kJ/kg), not the units you passed in.
+  `AmbiguousWaterStateException`, implements `Iapws95\Exceptions\ExceptionInterface`. Every humid air
+  error implements `HumidAir\Exceptions\ExceptionInterface`. Their messages give values in the standard metric units (MPa, K, kJ/kg), not the units you passed in.
 
 ## Public API
 
-`SteamProperties`, `SteamState`, `WaterProperties`, `WaterState`, and the exceptions in
-`IapwsUnits\Exceptions` are the public API and follow semantic versioning. Until 1.0.0, a minor
-release such as 0.3.0 can change the public API; patch releases won't. Anything marked `@internal`,
+`SteamProperties`, `SteamState`, `WaterProperties`, `WaterState`, `HumidAirProperties`,
+`HumidAirState`, and the exceptions in `IapwsUnits\Exceptions` are the public API and follow semantic versioning. Until 1.0.0, a minor
+release such as 0.4.0 can change the public API; patch releases won't. Anything marked `@internal`,
 including the state and exception constructors, can change in any release.
-`SteamState::fromState()` and `WaterState::fromState()` are public, for expressing an
-`IapwsIf97\State` or `Iapws95\State` in a unit system.
+`SteamState::fromState()`, `WaterState::fromState()`, and `HumidAirState::fromState()` are public, for
+expressing an `IapwsIf97\State`, `Iapws95\State`, or `HumidAir\State` in a unit system.
 
 ## Upgrading from iapws-if97-units
 
