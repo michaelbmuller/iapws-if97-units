@@ -4,7 +4,13 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- `HumidAirProperties` and `HumidAirState`, covering the whole `HumidAir\HumidAir` API of humid-air with
+  unit values: density, enthalpy, humidity ratio, relative humidity, dew point, and wet bulb of humid
+  air. The package now requires humid-air.
 
 ## [0.2.0] - 2027-01-01
 
@@ -47,7 +53,8 @@ First release.
   ambiguous property pair as `SteamState`s in the output units.
 - Inputs of the wrong unit type throw `UnitValues\Exceptions\UnitTypeMismatchException`.
 
-[Unreleased]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/michaelbmuller/iapws-units-php/releases/tag/v0.1.0
