@@ -2,14 +2,14 @@
 
 ## Reporting incorrect results
 
-Open a [bug report](https://github.com/michaelbmuller/iapws-units/issues/new/choose) with the call you made, the result, and the value you
+Open a [bug report](https://github.com/michaelbmuller/iapws-units-php/issues/new/choose) with the call you made, the result, and the value you
 expected and where it comes from, such as `IapwsIf97\Steam` or `Iapws95\Water` with the inputs in
 standard units, a table in IAPWS R7-97(2012) or R6-95(2018), or another implementation. Include the
 versions of this package, iapws-if97, iapws-95, unit-values, and PHP.
 
 This package only converts units around
-[iapws-if97](https://github.com/michaelbmuller/iapws-if97) and
-[iapws-95](https://github.com/michaelbmuller/iapws-95), so a result that is also wrong from
+[iapws-if97](https://github.com/michaelbmuller/iapws-if97-php) and
+[iapws-95](https://github.com/michaelbmuller/iapws-95-php), so a result that is also wrong from
 `IapwsIf97\Steam` or `Iapws95\Water` belongs there, and a wrong conversion belongs in
 [unit-values](https://github.com/michaelbmuller/unit-values).
 

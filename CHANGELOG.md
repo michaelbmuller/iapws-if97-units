@@ -45,6 +45,6 @@ First release.
   ambiguous property pair as `SteamState`s in the output units.
 - Inputs of the wrong unit type throw `UnitValues\Exceptions\UnitTypeMismatchException`.
 
-[Unreleased]: https://github.com/michaelbmuller/iapws-units/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/michaelbmuller/iapws-units/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/michaelbmuller/iapws-units/releases/tag/v0.1.0
+[Unreleased]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/michaelbmuller/iapws-units-php/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/michaelbmuller/iapws-units-php/releases/tag/v0.1.0

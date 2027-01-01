@@ -16,16 +16,16 @@
         "units",
         "unit conversion"
     ],
-    "homepage": "https://github.com/michaelbmuller/iapws-units",
+    "homepage": "https://github.com/michaelbmuller/iapws-units-php",
     "authors": [
         {
             "name": "Michael B Muller"
         }
     ],
     "support": {
-        "issues": "https://github.com/michaelbmuller/iapws-units/issues",
-        "source": "https://github.com/michaelbmuller/iapws-units",
-        "security": "https://github.com/michaelbmuller/iapws-units/security/policy"
+        "issues": "https://github.com/michaelbmuller/iapws-units-php/issues",
+        "source": "https://github.com/michaelbmuller/iapws-units-php",
+        "security": "https://github.com/michaelbmuller/iapws-units-php/security/policy"
     },
     "require": {
         "php": "^8.3",
