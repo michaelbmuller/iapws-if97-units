@@ -6,6 +6,18 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the package is renamed from `michaelbmuller/iapws-if97-units` to
+  `michaelbmuller/iapws-units`, and the namespace from `IapwsIf97Units` to `IapwsUnits`, since it
+  now covers IAPWS-95 too. To upgrade, require the new package and change the namespace; the class
+  names, methods, and results are the same.
+
+### Added
+
+- `WaterProperties` and `WaterState`, covering the whole `Iapws95\Water` API of iapws-95 with unit
+  values, and `AmbiguousWaterStateException`.
+
 ## [0.1.1] - 2026-12-17
 
 ### Changed
@@ -33,6 +45,6 @@ First release.
   ambiguous property pair as `SteamState`s in the output units.
 - Inputs of the wrong unit type throw `UnitValues\Exceptions\UnitTypeMismatchException`.
 
-[Unreleased]: https://github.com/michaelbmuller/iapws-if97-units/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/michaelbmuller/iapws-if97-units/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/michaelbmuller/iapws-if97-units/releases/tag/v0.1.0
+[Unreleased]: https://github.com/michaelbmuller/iapws-units/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/michaelbmuller/iapws-units/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/michaelbmuller/iapws-units/releases/tag/v0.1.0

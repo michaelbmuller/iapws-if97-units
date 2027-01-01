@@ -1,10 +1,10 @@
 <?php
 
-namespace IapwsIf97Units\Exceptions;
+namespace IapwsUnits\Exceptions;
 
 use IapwsIf97\Exceptions\AmbiguousStateException as StandardAmbiguousStateException;
 use IapwsIf97\Exceptions\InvalidArgumentException;
-use IapwsIf97Units\SteamState;
+use IapwsUnits\SteamState;
 
 /**
  * Thrown when the two given properties do not fix a single state because more than one state has
