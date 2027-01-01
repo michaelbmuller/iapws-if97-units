@@ -1,6 +1,6 @@
 <?php
 
-namespace IapwsIf97Units;
+namespace IapwsUnits;
 
 use Closure;
 use IapwsIf97\Exceptions\AmbiguousStateException as StandardAmbiguousStateException;
@@ -8,7 +8,7 @@ use IapwsIf97\Exceptions\InvalidArgumentException;
 use IapwsIf97\Region;
 use IapwsIf97\State;
 use IapwsIf97\Steam;
-use IapwsIf97Units\Exceptions\AmbiguousStateException;
+use IapwsUnits\Exceptions\AmbiguousStateException;
 use UnitValues\Exceptions\InvalidValueException;
 use UnitValues\Exceptions\UnitTypeMismatchException;
 use UnitValues\UnitSystem;

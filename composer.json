@@ -1,11 +1,12 @@
 {
-    "name": "michaelbmuller/iapws-if97-units",
+    "name": "michaelbmuller/iapws-units",
     "type": "library",
     "license": "MIT",
-    "description": "IAPWS-IF97 water and steam properties for PHP with inputs and results in any supported units, such as psia, °F, Btu/lb, bar, and °C. Covers the whole iapws-if97 API with unit values from unit-values.",
+    "description": "IAPWS-IF97 and IAPWS-95 water and steam properties for PHP with inputs and results in any supported units, such as psia, °F, Btu/lb, bar, and °C. Covers the whole iapws-if97 and iapws-95 APIs with unit values from unit-values.",
     "keywords": [
         "iapws",
         "iapws-if97",
+        "iapws-95",
         "if97",
         "steam",
         "water",
@@ -15,19 +16,20 @@
         "units",
         "unit conversion"
     ],
-    "homepage": "https://github.com/michaelbmuller/iapws-if97-units",
+    "homepage": "https://github.com/michaelbmuller/iapws-units",
     "authors": [
         {
             "name": "Michael B Muller"
         }
     ],
     "support": {
-        "issues": "https://github.com/michaelbmuller/iapws-if97-units/issues",
-        "source": "https://github.com/michaelbmuller/iapws-if97-units",
-        "security": "https://github.com/michaelbmuller/iapws-if97-units/security/policy"
+        "issues": "https://github.com/michaelbmuller/iapws-units/issues",
+        "source": "https://github.com/michaelbmuller/iapws-units",
+        "security": "https://github.com/michaelbmuller/iapws-units/security/policy"
     },
     "require": {
         "php": "^8.3",
+        "michaelbmuller/iapws-95": "^0.1",
         "michaelbmuller/iapws-if97": "^1.0.2",
         "michaelbmuller/unit-values": "^0.1.2"
     },
@@ -38,12 +40,12 @@
     },
     "autoload": {
         "psr-4": {
-            "IapwsIf97Units\\": "src/"
+            "IapwsUnits\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IapwsIf97Units\\Tests\\": "tests/"
+            "IapwsUnits\\Tests\\": "tests/"
         }
     },
     "scripts": {

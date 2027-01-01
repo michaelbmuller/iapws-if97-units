@@ -1,6 +1,6 @@
 <?php
 
-namespace IapwsIf97Units\Tests;
+namespace IapwsUnits\Tests;
 
 use Closure;
 use IapwsIf97\Exceptions\InvalidArgumentException;
@@ -8,9 +8,9 @@ use IapwsIf97\Exceptions\OutOfRangeException;
 use IapwsIf97\Phase;
 use IapwsIf97\Region;
 use IapwsIf97\Steam;
-use IapwsIf97Units\Exceptions\AmbiguousStateException;
-use IapwsIf97Units\SteamProperties;
-use IapwsIf97Units\SteamState;
+use IapwsUnits\Exceptions\AmbiguousStateException;
+use IapwsUnits\SteamProperties;
+use IapwsUnits\SteamState;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;

@@ -22,22 +22,22 @@ body:
     id: expected
     attributes:
       label: Expected result
-      description: The value you expected and its source, such as IapwsIf97\Steam with the inputs in standard units, a table in IAPWS R7-97(2012), or another IF97 implementation.
+      description: The value you expected and its source, such as IapwsIf97\Steam or Iapws95\Water with the inputs in standard units, a table in IAPWS R7-97(2012) or R6-95(2018), or another implementation.
     validations:
       required: true
   - type: input
     id: package-version
     attributes:
       label: Package version
-      placeholder: 0.1.0
+      placeholder: 0.2.0
     validations:
       required: true
   - type: input
     id: dependency-versions
     attributes:
-      label: iapws-if97 and unit-values versions
-      description: From `composer show michaelbmuller/iapws-if97 michaelbmuller/unit-values`.
-      placeholder: 1.0.1, 0.1.1
+      label: iapws-if97, iapws-95, and unit-values versions
+      description: From `composer show michaelbmuller/iapws-if97`, and the same for `iapws-95` and `unit-values`.
+      placeholder: 1.0.2, 0.1.0, 0.1.2
     validations:
       required: true
   - type: input

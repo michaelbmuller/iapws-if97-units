@@ -1,6 +1,6 @@
 <?php
 
-namespace IapwsIf97Units;
+namespace IapwsUnits;
 
 use IapwsIf97\Phase;
 use IapwsIf97\Region;

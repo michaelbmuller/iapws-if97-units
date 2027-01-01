@@ -8,16 +8,18 @@ the latest major version after that.
 ## Reporting a problem
 
 Report security vulnerabilities privately through
-[GitHub private vulnerability reporting](https://github.com/michaelbmuller/iapws-if97-units/security/advisories/new),
+[GitHub private vulnerability reporting](https://github.com/michaelbmuller/iapws-units/security/advisories/new),
 not in a public issue. You'll get a reply within a week.
 
 This package computes engineering properties, so an incorrect result can matter as much as a
 vulnerability. If a result is wrong in a way that could affect safety, such as a design or
 equipment rating, report it privately in the same way. Other incorrect results can go in a public
-[bug report](https://github.com/michaelbmuller/iapws-if97-units/issues/new/choose).
+[bug report](https://github.com/michaelbmuller/iapws-units/issues/new/choose).
 
-If the result is also wrong from `IapwsIf97\Steam` with the inputs in standard metric units,
-the problem is in [iapws-if97](https://github.com/michaelbmuller/iapws-if97/security/policy); if a
+If the result is also wrong from `IapwsIf97\Steam` or `Iapws95\Water` with the inputs in standard
+metric units, the problem is in
+[iapws-if97](https://github.com/michaelbmuller/iapws-if97/security/policy) or
+[iapws-95](https://github.com/michaelbmuller/iapws-95/security/policy); if a
 unit conversion is wrong, it is in
 [unit-values](https://github.com/michaelbmuller/unit-values/security/policy). Report it there, or
 here if you're not sure.

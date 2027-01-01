@@ -1,25 +1,34 @@
-# IAPWS-IF97 Units
+# IAPWS Units
 
-[![Tests](https://github.com/michaelbmuller/iapws-if97-units/actions/workflows/ci.yml/badge.svg)](https://github.com/michaelbmuller/iapws-if97-units/actions/workflows/ci.yml)
-[![Latest version](https://img.shields.io/packagist/v/michaelbmuller/iapws-if97-units)](https://packagist.org/packages/michaelbmuller/iapws-if97-units)
-[![PHP version](https://img.shields.io/packagist/dependency-v/michaelbmuller/iapws-if97-units/php)](https://packagist.org/packages/michaelbmuller/iapws-if97-units)
-[![License](https://img.shields.io/packagist/l/michaelbmuller/iapws-if97-units)](LICENSE)
+[![Tests](https://github.com/michaelbmuller/iapws-units/actions/workflows/ci.yml/badge.svg)](https://github.com/michaelbmuller/iapws-units/actions/workflows/ci.yml)
+[![Latest version](https://img.shields.io/packagist/v/michaelbmuller/iapws-units)](https://packagist.org/packages/michaelbmuller/iapws-units)
+[![PHP version](https://img.shields.io/packagist/dependency-v/michaelbmuller/iapws-units/php)](https://packagist.org/packages/michaelbmuller/iapws-units)
+[![License](https://img.shields.io/packagist/l/michaelbmuller/iapws-units)](LICENSE)
 
-[IAPWS-IF97](https://github.com/michaelbmuller/iapws-if97) water and steam properties with
-inputs and results as [unit values](https://github.com/michaelbmuller/unit-values), so users can
-work in any supported units.
+[IAPWS-IF97](https://github.com/michaelbmuller/iapws-if97) and
+[IAPWS-95](https://github.com/michaelbmuller/iapws-95) water and steam properties with inputs and
+results as [unit values](https://github.com/michaelbmuller/unit-values), so users can work in any
+supported units.
 
-Inputs are converted to the standard metric units of IAPWS-IF97, calculated without changes to
-that package, and the results are returned in the chosen unit system.
+Inputs are converted to the standard metric units of those packages, calculated without changes to
+them, and the results are returned in the chosen unit system.
+
+| Class | Formulation | Use it for |
+| --- | --- | --- |
+| `SteamProperties` | IAPWS-IF97 | Process and power calculations: the industrial standard, and much faster |
+| `WaterProperties` | IAPWS-95 | Reference values, vapor below 0 °C, and pressures above 100 MPa |
+
+This package was named `iapws-if97-units` before version 0.2.0; see
+[Upgrading](#upgrading-from-iapws-if97-units).
 
 ```bash
-composer require michaelbmuller/iapws-if97-units
+composer require michaelbmuller/iapws-units
 ```
 
 ## Usage
 
 ```php
-use IapwsIf97Units\SteamProperties;
+use IapwsUnits\SteamProperties;
 use UnitValues\Enums\PressureUnit;
 use UnitValues\Enums\SpecificEntropyUnit;
 use UnitValues\Enums\TemperatureUnit;
@@ -69,6 +78,34 @@ Enthalpy is a specific energy, density a density, and quality a fraction (`fract
 See the [IAPWS-IF97 README](https://github.com/michaelbmuller/iapws-if97) for the range and
 behavior of each calculation, such as which property pairs can match more than one state.
 
+### IAPWS-95
+
+`WaterProperties` works the same way for the `Iapws95\Water` API:
+
+```php
+use IapwsUnits\WaterProperties;
+
+$water = new WaterProperties(UnitSystem::usCustomary());
+
+$state = $water->fromPressureAndTemperature(new UnitValue(1000, 'psia'), new UnitValue(1000, '°F'));
+$state->specificEnthalpy;   // 1506.22 Btu/lb
+
+// Vapor at 0 °F, below the range of IAPWS-IF97
+$water->fromPressureAndTemperature(new UnitValue(0.01, 'psia'), new UnitValue(0, '°F'))->density; // 3.6524e-5 lb/ft³
+```
+
+It has `from()`, the same 15 `from*And*()` methods, `saturatedStatesAtPressure()`,
+`saturatedStatesAtTemperature()`, `saturationPressure()`, and `saturationTemperature()`, returning
+`WaterState`s. `singlePhaseFromTemperatureAndDensity()` replaces the metastable-vapor method, and
+there are no backward equations or `region()`, which belong to IF97.
+
+A `WaterState` has the same properties as a `SteamState` except `region`, and adds
+`specificHelmholtzEnergy()`. Isothermal compressibility and isobaric expansivity have no unit type
+in unit-values, so they are only in `standardState`, in 1/MPa and 1/K. See the
+[IAPWS-95 README](https://github.com/michaelbmuller/iapws-95) for its range and behavior.
+
+### Output units
+
 Results default to the standard metric units. To get results in another unit system, pass one
 to the constructor or call `withOutputUnits()`.
 
@@ -112,25 +149,43 @@ its enum case.
   `UnitValue` is created; a finite value too large to convert to the standard unit, such as
   1e308 Btu/lb, throws `UnitValues\Exceptions\InvalidValueException` when it is used.
 - Where two properties match more than one state, such as 300 K and 150 kJ/kg (a wet mixture
-  and a compressed liquid), `IapwsIf97Units\Exceptions\AmbiguousStateException` is thrown. Its
+  and a compressed liquid), `IapwsUnits\Exceptions\AmbiguousStateException` is thrown. Its
   `$states` lists the matching states as `SteamState`s in the output units. It replaces
   `IapwsIf97\Exceptions\AmbiguousStateException`, which is final, so catch this class, not that
   one; both extend `IapwsIf97\Exceptions\InvalidArgumentException`.
+- `WaterProperties` does the same with `IapwsUnits\Exceptions\AmbiguousWaterStateException`, which
+  lists `WaterState`s and extends `Iapws95\Exceptions\InvalidArgumentException`.
 - The other errors come from IAPWS-IF97 unchanged: `IapwsIf97\Exceptions\OutOfRangeException`
   outside the range of validity, `IapwsIf97\Exceptions\InvalidArgumentException` for a vapor
   quality outside 0 to 1 or a `from()` call without exactly two properties, and
   `IapwsIf97\Exceptions\ConvergenceException` when a solver fails to converge.
+  `WaterProperties` throws the exceptions of the same names in `Iapws95\Exceptions`.
 - Every IAPWS-IF97 error, including `AmbiguousStateException`, implements
-  `IapwsIf97\Exceptions\ExceptionInterface`. Their messages give values in the standard metric
+  `IapwsIf97\Exceptions\ExceptionInterface`, and every IAPWS-95 error, including
+  `AmbiguousWaterStateException`, implements `Iapws95\Exceptions\ExceptionInterface`. Their messages give values in the standard metric
   units (MPa, K, kJ/kg), not the units you passed in.
 
 ## Public API
 
-`SteamProperties`, `SteamState`, and `IapwsIf97Units\Exceptions\AmbiguousStateException` are the
-public API and follow semantic versioning. Until 1.0.0, a minor release such as 0.2.0 can change
-the public API; patch releases won't. Anything marked `@internal`, including the `SteamState` and
-exception constructors, can change in any release. `SteamState::fromState()` is public, for
-expressing an `IapwsIf97\State` in a unit system.
+`SteamProperties`, `SteamState`, `WaterProperties`, `WaterState`, and the exceptions in
+`IapwsUnits\Exceptions` are the public API and follow semantic versioning. Until 1.0.0, a minor
+release such as 0.3.0 can change the public API; patch releases won't. Anything marked `@internal`,
+including the state and exception constructors, can change in any release.
+`SteamState::fromState()` and `WaterState::fromState()` are public, for expressing an
+`IapwsIf97\State` or `Iapws95\State` in a unit system.
+
+## Upgrading from iapws-if97-units
+
+1. Replace the package:
+
+   ```bash
+   composer remove michaelbmuller/iapws-if97-units
+   composer require michaelbmuller/iapws-units
+   ```
+
+2. Change the namespace `IapwsIf97Units` to `IapwsUnits`.
+
+The class names, methods, and results are unchanged.
 
 ## Testing
 
