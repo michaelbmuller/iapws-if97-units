@@ -162,8 +162,8 @@ its enum case.
   `WaterProperties` throws the exceptions of the same names in `Iapws95\Exceptions`.
 - Every IAPWS-IF97 error, including `AmbiguousStateException`, implements
   `IapwsIf97\Exceptions\ExceptionInterface`, and every IAPWS-95 error, including
-  `AmbiguousWaterStateException`, implements `Iapws95\Exceptions\ExceptionInterface`. Their messages give values in the standard metric
-  units (MPa, K, kJ/kg), not the units you passed in.
+  `AmbiguousWaterStateException`, implements `Iapws95\Exceptions\ExceptionInterface`. Their
+  messages give values in the standard metric units (MPa, K, kJ/kg), not the units you passed in.
 
 ## Public API
 
