@@ -29,15 +29,15 @@ body:
     id: package-version
     attributes:
       label: Package version
-      placeholder: 0.2.0
+      placeholder: 0.3.0
     validations:
       required: true
   - type: input
     id: dependency-versions
     attributes:
-      label: iapws-if97, iapws-95, and unit-values versions
-      description: From `composer show michaelbmuller/iapws-if97`, and the same for `iapws-95` and `unit-values`.
-      placeholder: 1.0.2, 0.1.0, 0.1.2
+      label: iapws-if97, iapws-95, humid-air, and unit-values versions
+      description: From `composer show michaelbmuller/iapws-if97`, and the same for `iapws-95`, `humid-air`, and `unit-values`.
+      placeholder: 1.0.3, 0.1.0, 0.1.0, 0.1.2
     validations:
       required: true
   - type: input
